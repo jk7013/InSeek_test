@@ -2,11 +2,12 @@
 import requests
 import base64
 import json
+import os
 
-username = "pjk900701@gmail.com"
-api_token = "ATATT3xFfGF07HxY0E8o1B3S85CVRrbrEeLGdns7mzfKMgcWLjAZDw6CcoxGv9rzu2UTagtzbcuUMOC_EMUFQoVX6zKozSGb-m0NK0Vuh4sBlz9XeuiEwGDEdLv2UNXCGuB0ye3n8xDBfy1U0KLOzmizInwWgp752Jn-eEjRC55M=A58FEBCF"
-base_url = "https://pjk900701.atlassian.net"
-space_key = "TEAM"  # 공공행정 스페이스
+username = os.getenv("CONFLUENCE_USERNAME", "your-email@example.com")
+api_token = os.getenv("CONFLUENCE_API_TOKEN", "your-api-token-here")
+base_url = os.getenv("CONFLUENCE_BASE_URL", "https://your-domain.atlassian.net")
+space_key = os.getenv("CONFLUENCE_SPACE_KEY", "TEAM")  # 공공행정 스페이스
 
 headers = {
     'Authorization': f'Basic {base64.b64encode(f"{username}:{api_token}".encode()).decode()}',

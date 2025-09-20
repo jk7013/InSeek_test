@@ -70,7 +70,7 @@ python confluence_upload_auto.py
 
 ### 컨플루언스 설정
 
-- **서버**: `https://pjk900701.atlassian.net`
+- **서버**: `https://your-domain.atlassian.net`
 - **스페이스**: `INSEEK`
 - **부모 페이지**: 설정 가능
 - **업로드 딜레이**: 2초 (API 제한 방지)

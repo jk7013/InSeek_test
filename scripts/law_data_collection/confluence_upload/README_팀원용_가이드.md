@@ -1,5 +1,3 @@
-
-
 # 📚 컨플루언스 PDF 업로더 - 팀원용 가이드
 
 728개의 AI/머신러닝 논문 PDF를 컨플루언스에 자동으로 업로드하는 도구입니다.
@@ -30,7 +28,7 @@ copy confluence_config.py confluence_config_local.py
 
 ```python
 # Confluence 서버 정보
-CONFLUENCE_BASE_URL = "https://pjk900701.atlassian.net"
+CONFLUENCE_BASE_URL = "https://your-domain.atlassian.net"
 CONFLUENCE_USERNAME = "your-email@example.com"  # 본인 이메일
 CONFLUENCE_API_TOKEN = "your-api-token"  # 발급받은 API 토큰
 CONFLUENCE_SPACE_KEY = "INSEEK"
@@ -72,7 +70,7 @@ python confluence_upload_auto.py
 ### 1. 서버 URL
 
 - 컨플루언스 로그인 후 브라우저 주소창 확인
-- 예: `https://pjk900701.atlassian.net`
+- 예: `https://your-domain.atlassian.net`
 
 ### 2. 스페이스 키
 
@@ -166,4 +164,3 @@ MAX_FILES = None  # 모든 파일 업로드
 ---
 
 **이제 컨플루언스에 PDF 파일들을 자동으로 업로드할 수 있습니다! 🚀**
-
