@@ -1,0 +1,112 @@
+version: "3.8"
+
+services:
+  # PostgreSQL + PGVector
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: inseek_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-inseek}
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-admin} -d ${POSTGRES_DB:-inseek}",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Redis (캐싱)
+  redis:
+    image: redis:7-alpine
+    container_name: inseek_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Qdrant Vector DB
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: inseek_qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__HTTP_PORT: 6333
+      QDRANT__SERVICE__GRPC_PORT: 6334
+    # healthcheck:
+    #   test: ["CMD", "curl", "-f", "http://localhost:6333/"]
+    #   interval: 30s
+    #   timeout: 10s
+    #   retries: 3
+
+  # FastAPI 백엔드
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: development
+    container_name: inseek_api
+    ports:
+      - "8000:8000"
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - REDIS_URL=redis://redis:6379/0
+      - QDRANT_HOST=qdrant
+      - LLM_TYPE=${LLM_TYPE:-api}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - QWEN_MODEL_PATH=${QWEN_MODEL_PATH:-}
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - model_cache:/root/.cache/huggingface
+    depends_on:
+      - postgres
+      - redis
+      - qdrant
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # React 프론트엔드
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: inseek_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000/api/v1
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - api
+    command: npm start
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  model_cache:
+
+networks:
+  default:
+    name: inseek_network
