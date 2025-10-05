@@ -1,0 +1,64 @@
+{
+  "mock_test": true,
+  "attachments": [
+    {
+      "id": "att_001",
+      "title": "용인시 조례.pdf",
+      "extensions": "pdf",
+      "_links": {
+        "download": "/rest/api/content/attachments/att_001/download"
+      }
+    },
+    {
+      "id": "att_002",
+      "title": "성남시 시행규칙.docx",
+      "extensions": "docx",
+      "_links": {
+        "download": "/rest/api/content/attachments/att_002/download"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_001",
+      "title": "법령 문서 모음",
+      "type": "page"
+    },
+    {
+      "id": "page_002",
+      "title": "시행규칙 모음",
+      "type": "page"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "test_document_chunk_001",
+      "document_id": "test_document",
+      "document_type": "legal_ordinance",
+      "article_number": "제1조",
+      "title": "목적",
+      "content": "이 조례는 용인시의회 소속 공무원의 후생복지에 관한 기본적인 사항을 정함으로써 공무원의 다양한 복지수요를 효과적으로 충족시키고, 공무원이 건강하고 활기차게 근무할 수 있는 여건을 조성하여 용인시의회의 생산성을 높이는 것을 목적으로 한다.",
+      "word_count": 29,
+      "char_count": 132,
+      "chunking_method": "article_based",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "test_document_chunk_002",
+      "document_id": "test_document",
+      "document_type": "legal_ordinance",
+      "article_number": "제2조",
+      "title": "정의",
+      "content": "이 조례에서 사용하는 용어의 뜻은 다음 각 호와 같다. 1. \"소속 공무원\"이란 용인시의회에 소속된 공무원을 말한다. 2. \"후생복지제도\"란 용인시의회 소속 공무원의 보건, 휴양, 안전후생 등에 관한 복지제도, 시설 운영 등의 사업을 말한다.",
+      "word_count": 32,
+      "char_count": 135,
+      "chunking_method": "article_based",
+      "metadata": {}
+    }
+  ],
+  "chunking_stats": {
+    "total_chunks": 2,
+    "total_words": 61,
+    "total_characters": 267
+  }
+}
